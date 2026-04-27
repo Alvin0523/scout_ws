@@ -1,0 +1,16 @@
+[submodule "src/Lakibeam_ROS2_Driver"]
+	path = src/Lakibeam_ROS2_Driver
+	url = https://github.com/Alvin0523/Lakibeam_ROS2_Driver.git
+	branch = main
+[submodule "src/rf2o_laser_odometry"]
+	path = src/rf2o_laser_odometry
+	url = https://github.com/Alvin0523/rf2o_laser_odometry.git
+	branch = ros2
+[submodule "src/scout_ros2"]
+	path = src/scout_ros2
+	url = https://github.com/Alvin0523/scout_ros2.git
+	branch = humble
+[submodule "src/ugv_sdk"]
+	path = src/ugv_sdk
+	url = https://github.com/Alvin0523/ugv_sdk.git
+	branch = main
