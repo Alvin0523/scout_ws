@@ -1,0 +1,53 @@
+[workspace]
+name = "scout_ws"
+channels = ["https://prefix.dev/robostack-humble", "https://prefix.dev/conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+# Base ROS dependencies
+ros-humble-ros-base = "*"
+pkg-config = "*"
+compilers = "*"
+make = "*"
+ninja = "*"
+ros-humble-ros2cli = "*"
+
+# Build tools
+colcon-common-extensions = "*"
+cmake = "<4"
+
+# Workspace dependencies
+ros-humble-ament-cmake = "*"
+ros-humble-ament-lint-auto = "*"
+ros-humble-ament-lint-common = "*"
+ros-humble-diagnostic-updater = "*"
+ros-humble-pcl-ros = "*"
+ros-humble-pcl-conversions = "*"
+ros-humble-rclcpp = "*"
+ros-humble-rclpy = "*"
+ros-humble-sensor-msgs = "*"
+ros-humble-tf2 = "*"
+ros-humble-visualization-msgs = "*"
+ros-humble-foxglove-bridge = "*"
+ros-humble-cyclonedds = "*"
+ros-humble-robot-localization = "*"
+asio = "*"
+
+# The following packages were not found:
+# dynamic_reconfigure = "*"
+# message_generation = "*"
+# message_runtime = "*"
+# tf = "*"
+
+[tasks]
+build = {cmd = "colcon build", description = "Build the ROS workspace"}
+test = {cmd = "colcon test", description = "Run tests for the workspace"}
+clean = {cmd = "rm -rf build install log", description = "Clean build artifacts (build, install, log directories)"}
+
+# Scripts to source on environment activation, found after first colcon build.
+
+[activation]
+scripts = ["install/setup.bash"]
+
+[activation.env]
+RMW_IMPLEMENTATION = "rmw_cyclonedds_cpp"
